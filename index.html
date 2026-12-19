@@ -15,7 +15,7 @@
       --gold: #f5d07a;
       --cream: #fff7e6;
       --rose: #ff8fa3;
-      --glass: rgba(10, 20, 38, 0.72);
+      --glass: rgba(10, 20, 38, 0.74);
       --border: rgba(245, 208, 122, 0.35);
     }
 
@@ -125,12 +125,11 @@
 
     .recipient-name {
       font-family: 'Great Vibes', 'Aref Ruqaa', serif;
-      font-size: clamp(40px, 9vw, 62px);
-      line-height: 1.15;
+      font-size: clamp(38px, 8.5vw, 58px);
+      line-height: 1.2;
       color: var(--gold);
       text-shadow: 0 0 24px rgba(245, 208, 122, 0.35);
       margin-bottom: 8px;
-      direction: ltr;
     }
 
     .subtitle {
@@ -181,15 +180,30 @@
     }
 
     .signature {
-      margin-top: 14px;
+      margin-top: 16px;
       font-family: 'Aref Ruqaa', serif;
       font-size: 20px;
       color: var(--gold);
       text-align: left;
     }
 
+    .sender-line {
+      margin-top: 6px;
+      font-size: 14.5px;
+      color: var(--cream);
+      text-align: left;
+      opacity: 0.92;
+    }
+
+    .card-date {
+      margin-top: 18px;
+      font-size: 13px;
+      color: rgba(255, 247, 230, 0.72);
+      letter-spacing: 0.5px;
+    }
+
     .switcher {
-      margin-top: 20px;
+      margin-top: 14px;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
@@ -264,64 +278,69 @@
   <main class="scene">
     <section class="card">
       <div class="badge">✦ ساڵی نوێ پیرۆز بێت ✦</div>
-      <h1 class="recipient-name" id="name">Dalya</h1>
+      <h1 class="recipient-name" id="name">دالیا ❤️</h1>
       <div class="subtitle" id="role">نامەی تایبەتی سەری ساڵ</div>
 
       <button class="envelope-btn" id="openBtn" type="button">کردنەوەی نامەکە ✉</button>
 
       <article class="letter" id="letter">
         <p id="message"></p>
-        <div class="signature" id="signature">بە خۆشەویستییەوە</div>
+        <div class="signature" id="signature">خۆشمدەوێی ❤️</div>
+        <div class="sender-line">دالیا سورچی ⚖️</div>
       </article>
 
       <nav class="switcher" aria-label="کەسەکان">
-        <a href="#dunya" data-key="dunya">Dunya</a>
-        <a href="#daroon" data-key="daroon">Daroon</a>
-        <a href="#didan" data-key="didan">Didan</a>
-        <a href="#dalya" data-key="dalya">Dalya</a>
-        <a href="#lanya" data-key="lanya">Lanya</a>
-        <a href="#sarok" data-key="sarok">Sarok</a>
+        <a href="#dunya" data-key="dunya">دونیا ❤️</a>
+        <a href="#daroon" data-key="daroon">دەروون ❤️</a>
+        <a href="#didan" data-key="didan">دیدەن ❤️</a>
+        <a href="#dalya" data-key="dalya">دالیا ❤️</a>
+        <a href="#lanya" data-key="lanya">لەنیا ❤️</a>
+        <a href="#sarok" data-key="sarok">سەرۆک ❤️</a>
       </nav>
+
+      <div class="card-date">٢٠/١٢/٢٠٢٦</div>
     </section>
   </main>
 
   <script>
+    const SENDER = "دالیا سورچی ⚖️";
+
     const CARDS = {
       dunya: {
-        display: "Dunya",
+        display: "دونیا ❤️",
         role: "پیرۆزبایی سەری ساڵ",
         msg: "دونیای ئازیز، ساڵی نوێ پڕ بێت لە ئارامی، خەندەی ڕاستەقینە و دەرگای کراوە بۆ هەموو خەونەکانت. هیوادارم هەمیشە بەختەوەری لە دەورت بێت.",
-        sig: "هەمیشە لەگەڵتین ✦"
+        sig: "خۆشمدەوێی ❤️"
       },
       daroon: {
-        display: "Daroon",
+        display: "دەروون ❤️",
         role: "پیرۆزبایی سەری ساڵ",
-        msg: "داروونی خۆشەویست، با ساڵی نوێ بۆ تۆ ساڵی سەرکەوتن و دڵخۆشیی بێسنوور بێت. هەر هەنگاوێک کە دەینێیت پڕ بێت لە بەرەکەت و ڕووناکی.",
-        sig: "بە ڕێز و خۆشەویستییەوە ✦"
+        msg: "دەروونی خۆشەویست، با ساڵی نوێ بۆ تۆ ساڵی سەرکەوتن و دڵخۆشیی بێسنوور بێت. هەر هەنگاوێک کە دەینێیت پڕ بێت لە بەرەکەت و ڕووناکی.",
+        sig: "خۆشمدەوێی ❤️"
       },
       didan: {
-        display: "Didan",
+        display: "دیدەن ❤️",
         role: "پیرۆزبایی سەری ساڵ",
-        msg: "دیدانی ئازیز، هیوادارم ساڵی نوێ هەموو ڕۆژەکانی پڕ بن لە دیداری جوان، تەندروستی و هەواڵی خۆش. زۆرمان خۆش دەوێیت.",
-        sig: "بە دڵێکی پڕ لە خۆشەویستی ✦"
+        msg: "دیدەنی ئازیز، هیوادارم ساڵی نوێ هەموو ڕۆژەکانی پڕ بن لە دیداری جوان، تەندروستی و هەواڵی خۆش. زۆرم خۆش دەوێیت.",
+        sig: "خۆشمدەوێی ❤️"
       },
       dalya: {
-        display: "Dalya",
+        display: "دالیا ❤️",
         role: "پیرۆزبایی سەری ساڵ",
         msg: "دالیای خۆشەویست، ساڵی نوێ پڕ بێت لە بەختەوەری، سەرکەوتنی بەردەوام و ساتە جوانەکان. هیوادارم هەموو ماندووبوونەکانت بە بەرهەم بێت.",
-        sig: "بە گەرمییەوە پیرۆزە ✦"
+        sig: "خۆشمدەوێی ❤️"
       },
       lanya: {
-        display: "Lanya",
+        display: "لەنیا ❤️",
         role: "پیرۆزبایی سەری ساڵ",
-        msg: "لانیای ئازیز، با ساڵی نوێ بۆ تۆ پڕ بێت لە نەرمیی زستان، گەرمیی خێزان و هاتنەدیی ئەو هیوایانەی لە دڵتدایە.",
-        sig: "بە خۆشەویستییەوە ✦"
+        msg: "لەنیای ئازیز، با ساڵی نوێ بۆ تۆ پڕ بێت لە نەرمیی زستان، گەرمیی خێزان و هاتنەدیی ئەو هیوایانەی لە دڵتدایە.",
+        sig: "خۆشمدەوێی ❤️"
       },
       sarok: {
-        display: "Sarok",
-        role: "پیرۆزبایی سەری ساڵ — برا",
-        msg: "سەرۆکی برا، ساڵی نوێ پڕ بێت لە سەربەرزی، تەندروستی و سەرکەوتنی گەورە. هەمیشە پشت و پەنایەکەی بەنرخیت بۆمان.",
-        sig: "بە ڕێز و خۆشەویستیی براکانت ✦"
+        display: "سەرۆک ❤️",
+        role: "پیرۆزبایی سەری ساڵ",
+        msg: "سەرۆکی خۆشەویست، ساڵی نوێ پڕ بێت لە سەربەرزی، تەندروستی و سەرکەوتنی گەورە. هەمیشە پشت و پەنایەکەی بەنرخیت بۆمان.",
+        sig: "خۆشمدەوێی ❤️"
       }
     };
 
@@ -340,6 +359,7 @@
       document.getElementById("role").textContent = item.role;
       document.getElementById("message").textContent = item.msg;
       document.getElementById("signature").textContent = item.sig;
+      document.querySelector(".sender-line").textContent = SENDER;
       document.title = `پیرۆزبایی سەری ساڵ — ${item.display}`;
 
       document.querySelectorAll(".switcher a").forEach(a => {
