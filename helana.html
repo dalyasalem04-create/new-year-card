@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پیرۆزبایی سەری ساڵ — هێلانە ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      font-family: 'Noto Naskh Arabic', serif;
+      color: #fff7e6;
+      background: radial-gradient(circle at 50% 15%, #3b1829 0%, #160b16 68%);
+    }
+    .card {
+      width: 100%;
+      max-width: 530px;
+      background: rgba(24, 12, 24, 0.84);
+      border: 1px solid rgba(255, 179, 198, 0.42);
+      border-radius: 26px;
+      padding: 34px 24px 28px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 13px;
+      color: #ffc2d1;
+      border: 1px solid rgba(255, 194, 209, 0.4);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      background: rgba(255, 143, 163, 0.1);
+    }
+    .title {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 38px;
+      color: #ffd6e0;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      font-size: 15px;
+      color: #ff9ebb;
+      margin-bottom: 20px;
+    }
+    .btn {
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ff8fa3, #d95d7b);
+      color: #fff9fb;
+      font-family: 'Noto Naskh Arabic', serif;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 12px 28px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(217, 93, 123, 0.35);
+    }
+    .letter {
+      display: none;
+      margin-top: 22px;
+      padding: 22px 18px;
+      border-radius: 18px;
+      background: rgba(255, 247, 230, 0.06);
+      border: 1px solid rgba(255, 194, 209, 0.22);
+      text-align: right;
+      line-height: 2.05;
+      font-size: 16.5px;
+    }
+    .letter.open { display: block; }
+    .signature {
+      margin-top: 16px;
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 21px;
+      color: #ffc2d1;
+      text-align: left;
+    }
+    .sender {
+      margin-top: 4px;
+      font-size: 14.5px;
+      color: #fff7e6;
+      text-align: left;
+    }
+    .date {
+      margin-top: 18px;
+      font-size: 13px;
+      color: rgba(255, 247, 230, 0.72);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge">🎀 شەوی زستان و ساڵی نوێ ✨</div>
+    <h1 class="title">هێلانە ❤️</h1>
+    <div class="subtitle">نامەی تایبەتی هاوڕێیەتی</div>
+    <button class="btn" id="openBtn" type="button">کردنەوەی نامەکە ✉</button>
+    <article class="letter" id="letter">
+      <p>
+        هێلانەی ئازیز و نزیکترین هاوڕێم، ئەو کەسەی هەموو نهێنی و پێکەنین و فرمێسکەکانم لە لایە و بە بێ هیچ دوودڵییەک هەموو شتێکم دەزانێت ✨🎀
+        <br /><br />
+        ساڵی نوێ پڕ بێت لە شەوانی گەرم، قاوەی خۆش، ئۆتفیتی هاوشێوە، پێکەنینی بێکۆتا و یادگارییە جوانەکانمان کە هیچ کات کۆتایییان نایەت 🌸🥂
+        <br /><br />
+        سوپاس بۆ ئەوەی هەمیشە لە پشتم بوویت و لە هەر ساتێکدا بوویتە پەناگای دڵم. هیوادارم ساڵی نوێ هەموو خەونەکانت بێنێتە دی و دڵت هەمیشە بە خۆشی لێ بدات 💖✨
+      </p>
+      <div class="signature">خۆشمدەوێی ❤️</div>
+      <div class="sender">دالیا سورچی ⚖️</div>
+    </article>
+    <div class="date">٢٠/١٢/٢٠٢٦</div>
+  </main>
+  <script>
+    const btn = document.getElementById("openBtn");
+    const letter = document.getElementById("letter");
+    btn.addEventListener("click", () => {
+      const open = letter.classList.toggle("open");
+      btn.textContent = open ? "داخستنی نامەکە ✉" : "کردنەوەی نامەکە ✉";
+    });
+  </script>
+</body>
+</html>
