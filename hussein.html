@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پیرۆزبایی سەری ساڵ — حسێن آغا 💙</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      font-family: 'Noto Naskh Arabic', serif;
+      color: #eff6ff;
+      background: radial-gradient(circle at 50% 14%, #1d4ed8 0%, #172554 58%, #091124 100%);
+    }
+    .card {
+      width: 100%;
+      max-width: 530px;
+      background: rgba(13, 27, 62, 0.92);
+      border: 1px solid rgba(147, 197, 253, 0.38);
+      border-radius: 26px;
+      padding: 34px 24px 28px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(4, 12, 34, 0.78);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 13px;
+      color: #dbeafe;
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      padding: 5px 15px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      background: rgba(29, 78, 216, 0.28);
+    }
+    .title {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 38px;
+      color: #f8fafc;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      font-size: 15px;
+      color: #93c5fd;
+      margin-bottom: 20px;
+    }
+    .btn {
+      border: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      background: linear-gradient(135deg, #3b82f6, #1e3a8a);
+      color: #ffffff;
+      font-family: 'Noto Naskh Arabic', serif;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 12px 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(147, 197, 253, 0.4);
+      box-shadow: 0 10px 24px rgba(29, 78, 216, 0.45);
+    }
+    .letter {
+      display: none;
+      margin-top: 22px;
+      padding: 22px 18px;
+      border-radius: 20px;
+      background: rgba(30, 58, 138, 0.34);
+      border: 1px solid rgba(147, 197, 253, 0.28);
+      text-align: right;
+      line-height: 2.08;
+      font-size: 16.5px;
+    }
+    .letter.open { display: block; }
+    .signature {
+      margin-top: 16px;
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 21px;
+      color: #93c5fd;
+      text-align: left;
+    }
+    .sender {
+      margin-top: 4px;
+      font-size: 14.5px;
+      color: #eff6ff;
+      text-align: left;
+    }
+    .date {
+      margin-top: 18px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e3a8a;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge">💠 پیرۆزبایی ساڵی نوێ 🔵</div>
+    <h1 class="title">حسێن آغا 💙</h1>
+    <div class="subtitle">بۆ ئەو برادەرە نزیکەی کە هەمیشە لە لامە 🔷</div>
+    <button class="btn" id="openBtn" type="button" onclick="toggleLetter()">کردنەوەی نامەکە 🟦</button>
+    <article class="letter" id="letter">
+      <p>
+        حسێن آغا، ساڵی نوێت پیرۆز بێت 💙
+        <br /><br />
+        هیوای تەندروستییەکی باش و سەرکەوتنی گەورەت بۆ دەخوازم لەم ساڵەدا 🔵 تۆ لەو کەسانەیت کە هەموو شتێکم دەزانیت و هەمیشە لە نزیکمەوە بوویت، جێی متمانە و شانازیت 🌀🟦
+      </p>
+      <div class="signature">خۆشمدەوێی 💙</div>
+      <div class="sender">دالیا سورچی 🔷</div>
+    </article>
+    <div class="date">٢٠/١٢/٢٠٢٦</div>
+  </main>
+  <script>
+    function toggleLetter() {
+      var btn = document.getElementById("openBtn");
+      var letter = document.getElementById("letter");
+      var isOpen = letter.classList.toggle("open");
+      btn.textContent = isOpen ? "داخستنی نامەکە 🟦" : "کردنەوەی نامەکە 🟦";
+    }
+  </script>
+</body>
+</html>
