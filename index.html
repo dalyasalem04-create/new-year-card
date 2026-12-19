@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پیرۆزبایی سەری ساڵ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Great+Vibes&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #071122;
+      --bg-mid: #102442;
+      --bg-low: #1d3557;
+      --gold: #f5d07a;
+      --cream: #fff7e6;
+      --rose: #ff8fa3;
+      --glass: rgba(10, 20, 38, 0.72);
+      --border: rgba(245, 208, 122, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      font-family: 'Noto Naskh Arabic', serif;
+      color: var(--cream);
+      background: radial-gradient(circle at 50% 12%, #1b365d 0%, var(--bg-top) 65%);
+      overflow-x: hidden;
+    }
+
+    .scene {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px 190px;
+      overflow: hidden;
+    }
+
+    canvas#fx {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .lights {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 54px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .lights::before {
+      content: "";
+      position: absolute;
+      top: 8px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: rgba(255, 247, 230, 0.22);
+    }
+
+    .bulb {
+      width: 11px;
+      height: 16px;
+      border-radius: 50% 50% 45% 45%;
+      margin-top: 8px;
+      animation: glow 2.2s infinite ease-in-out alternate;
+    }
+    .bulb:nth-child(4n+1) { background: #ffd166; box-shadow: 0 0 14px #ffd166; }
+    .bulb:nth-child(4n+2) { background: #ff758f; box-shadow: 0 0 14px #ff758f; animation-delay: .4s; }
+    .bulb:nth-child(4n+3) { background: #90e0ef; box-shadow: 0 0 14px #90e0ef; animation-delay: .8s; }
+    .bulb:nth-child(4n+4) { background: #caffbf; box-shadow: 0 0 14px #caffbf; animation-delay: 1.2s; }
+
+    @keyframes glow {
+      from { opacity: 0.45; transform: scale(0.92); }
+      to   { opacity: 1;    transform: scale(1.12); }
+    }
+
+    .winter-bg {
+      position: fixed;
+      inset: auto 0 0 0;
+      height: 250px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .card {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 560px;
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 32px 24px 28px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 0 30px rgba(245, 208, 122, 0.08);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      color: var(--gold);
+      border: 1px solid rgba(245, 208, 122, 0.4);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      background: rgba(245, 208, 122, 0.08);
+    }
+
+    .recipient-name {
+      font-family: 'Great Vibes', 'Aref Ruqaa', serif;
+      font-size: clamp(40px, 9vw, 62px);
+      line-height: 1.15;
+      color: var(--gold);
+      text-shadow: 0 0 24px rgba(245, 208, 122, 0.35);
+      margin-bottom: 8px;
+      direction: ltr;
+    }
+
+    .subtitle {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 22px;
+      color: var(--rose);
+      margin-bottom: 18px;
+    }
+
+    .envelope-btn {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, #f5d07a, #d99b38);
+      color: #161006;
+      font-family: 'Noto Naskh Arabic', serif;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 13px 28px;
+      border-radius: 999px;
+      box-shadow: 0 10px 26px rgba(245, 208, 122, 0.32);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .envelope-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 32px rgba(245, 208, 122, 0.45);
+    }
+
+    .letter {
+      display: none;
+      margin-top: 22px;
+      padding: 22px 18px;
+      border-radius: 18px;
+      background: rgba(255, 247, 230, 0.06);
+      border: 1px solid rgba(255, 247, 230, 0.16);
+      text-align: right;
+      line-height: 2;
+      font-size: 16.5px;
+      animation: fadeUp 0.55s ease forwards;
+    }
+
+    .letter.open { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .signature {
+      margin-top: 14px;
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 20px;
+      color: var(--gold);
+      text-align: left;
+    }
+
+    .switcher {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .switcher a {
+      text-decoration: none;
+      font-size: 13px;
+      color: var(--cream);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 247, 230, 0.2);
+      background: rgba(255, 255, 255, 0.05);
+      transition: 0.2s;
+    }
+
+    .switcher a.active,
+    .switcher a:hover {
+      background: rgba(245, 208, 122, 0.22);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .flame {
+      transform-origin: center bottom;
+      animation: flicker 0.35s infinite alternate ease-in-out;
+    }
+    @keyframes flicker {
+      from { transform: scaleY(0.94) scaleX(1.03); }
+      to   { transform: scaleY(1.08) scaleX(0.95); }
+    }
+  </style>
+</head>
+<body>
+  <div class="lights" id="lights"></div>
+  <canvas id="fx"></canvas>
+
+  <svg class="winter-bg" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 165 Q300 120 620 160 T1200 150 L1200 260 L0 260 Z" fill="#dcebf7" opacity="0.92" />
+    <path d="M0 195 Q360 165 720 198 T1200 185 L1200 260 L0 260 Z" fill="#eef6fc" />
+    <g fill="#0e2942">
+      <polygon points="85,75 50,155 120,155" />
+      <polygon points="85,105 42,175 128,175" />
+      <polygon points="150,95 122,165 178,165" />
+      <polygon points="1060,72 1022,158 1098,158" />
+      <polygon points="1135,95 1105,168 1165,168" />
+    </g>
+    <g transform="translate(865,112)">
+      <rect x="0" y="34" width="96" height="54" rx="4" fill="#2c1d18" />
+      <polygon points="-10,38 48,-4 106,38" fill="#5e2b2b" />
+      <rect x="38" y="54" width="20" height="34" rx="2" fill="#18100d" />
+      <rect x="12" y="48" width="18" height="18" rx="2" fill="#ffd166" />
+      <rect x="66" y="48" width="18" height="18" rx="2" fill="#ffd166" />
+    </g>
+    <g transform="translate(485,165)">
+      <ellipse cx="45" cy="36" rx="42" ry="11" fill="#3a2a24" />
+      <ellipse cx="45" cy="34" rx="28" ry="6" fill="#ff7b00" />
+      <path class="flame" d="M32,32 Q38,4 45,30 Q52,8 58,32 Z" fill="#ffbe0b" />
+    </g>
+    <g transform="translate(275,142)" fill="#162b44">
+      <ellipse cx="26" cy="30" rx="18" ry="10" />
+      <circle cx="46" cy="20" r="7" />
+      <rect x="12" y="36" width="4" height="16" rx="2" />
+      <rect x="20" y="37" width="4" height="16" rx="2" />
+      <rect x="32" y="37" width="4" height="16" rx="2" />
+      <rect x="39" y="36" width="4" height="16" rx="2" />
+      <path d="M48,14 L53,4 M50,10 L57,9 M46,14 L42,6" stroke="#162b44" stroke-width="2" fill="none" />
+    </g>
+  </svg>
+
+  <main class="scene">
+    <section class="card">
+      <div class="badge">✦ ساڵی نوێ پیرۆز بێت ✦</div>
+      <h1 class="recipient-name" id="name">Dalya</h1>
+      <div class="subtitle" id="role">نامەی تایبەتی سەری ساڵ</div>
+
+      <button class="envelope-btn" id="openBtn" type="button">کردنەوەی نامەکە ✉</button>
+
+      <article class="letter" id="letter">
+        <p id="message"></p>
+        <div class="signature" id="signature">بە خۆشەویستییەوە</div>
+      </article>
+
+      <nav class="switcher" aria-label="کەسەکان">
+        <a href="#dunya" data-key="dunya">Dunya</a>
+        <a href="#daroon" data-key="daroon">Daroon</a>
+        <a href="#didan" data-key="didan">Didan</a>
+        <a href="#dalya" data-key="dalya">Dalya</a>
+        <a href="#lanya" data-key="lanya">Lanya</a>
+        <a href="#sarok" data-key="sarok">Sarok</a>
+      </nav>
+    </section>
+  </main>
+
+  <script>
+    const CARDS = {
+      dunya: {
+        display: "Dunya",
+        role: "پیرۆزبایی سەری ساڵ",
+        msg: "دونیای ئازیز، ساڵی نوێ پڕ بێت لە ئارامی، خەندەی ڕاستەقینە و دەرگای کراوە بۆ هەموو خەونەکانت. هیوادارم هەمیشە بەختەوەری لە دەورت بێت.",
+        sig: "هەمیشە لەگەڵتین ✦"
+      },
+      daroon: {
+        display: "Daroon",
+        role: "پیرۆزبایی سەری ساڵ",
+        msg: "داروونی خۆشەویست، با ساڵی نوێ بۆ تۆ ساڵی سەرکەوتن و دڵخۆشیی بێسنوور بێت. هەر هەنگاوێک کە دەینێیت پڕ بێت لە بەرەکەت و ڕووناکی.",
+        sig: "بە ڕێز و خۆشەویستییەوە ✦"
+      },
+      didan: {
+        display: "Didan",
+        role: "پیرۆزبایی سەری ساڵ",
+        msg: "دیدانی ئازیز، هیوادارم ساڵی نوێ هەموو ڕۆژەکانی پڕ بن لە دیداری جوان، تەندروستی و هەواڵی خۆش. زۆرمان خۆش دەوێیت.",
+        sig: "بە دڵێکی پڕ لە خۆشەویستی ✦"
+      },
+      dalya: {
+        display: "Dalya",
+        role: "پیرۆزبایی سەری ساڵ",
+        msg: "دالیای خۆشەویست، ساڵی نوێ پڕ بێت لە بەختەوەری، سەرکەوتنی بەردەوام و ساتە جوانەکان. هیوادارم هەموو ماندووبوونەکانت بە بەرهەم بێت.",
+        sig: "بە گەرمییەوە پیرۆزە ✦"
+      },
+      lanya: {
+        display: "Lanya",
+        role: "پیرۆزبایی سەری ساڵ",
+        msg: "لانیای ئازیز، با ساڵی نوێ بۆ تۆ پڕ بێت لە نەرمیی زستان، گەرمیی خێزان و هاتنەدیی ئەو هیوایانەی لە دڵتدایە.",
+        sig: "بە خۆشەویستییەوە ✦"
+      },
+      sarok: {
+        display: "Sarok",
+        role: "پیرۆزبایی سەری ساڵ — برا",
+        msg: "سەرۆکی برا، ساڵی نوێ پڕ بێت لە سەربەرزی، تەندروستی و سەرکەوتنی گەورە. هەمیشە پشت و پەنایەکەی بەنرخیت بۆمان.",
+        sig: "بە ڕێز و خۆشەویستیی براکانت ✦"
+      }
+    };
+
+    const ALIASES = { brother: "sarok" };
+
+    function getKey() {
+      const raw = (location.hash || "#dalya").replace("#", "").trim().toLowerCase();
+      const mapped = ALIASES[raw] || raw;
+      return CARDS[mapped] ? mapped : "dalya";
+    }
+
+    function renderCard() {
+      const key = getKey();
+      const item = CARDS[key];
+      document.getElementById("name").textContent = item.display;
+      document.getElementById("role").textContent = item.role;
+      document.getElementById("message").textContent = item.msg;
+      document.getElementById("signature").textContent = item.sig;
+      document.title = `پیرۆزبایی سەری ساڵ — ${item.display}`;
+
+      document.querySelectorAll(".switcher a").forEach(a => {
+        a.classList.toggle("active", a.dataset.key === key);
+      });
+    }
+
+    const openBtn = document.getElementById("openBtn");
+    const letter = document.getElementById("letter");
+    openBtn.addEventListener("click", () => {
+      const isOpen = letter.classList.toggle("open");
+      openBtn.textContent = isOpen ? "داخستنی نامەکە ✉" : "کردنەوەی نامەکە ✉";
+    });
+
+    window.addEventListener("hashchange", () => {
+      renderCard();
+      letter.classList.remove("open");
+      openBtn.textContent = "کردنەوەی نامەکە ✉";
+    });
+
+    const lightsEl = document.getElementById("lights");
+    for (let i = 0; i < 18; i++) {
+      const bulb = document.createElement("span");
+      bulb.className = "bulb";
+      lightsEl.appendChild(bulb);
+    }
+
+    const canvas = document.getElementById("fx");
+    const ctx = canvas.getContext("2d");
+    let w, h, particles = [];
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    const kinds = ["snow", "petal", "heart"];
+    for (let i = 0; i < 65; i++) {
+      particles.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 2.5 + Math.random() * 4.5,
+        vy: 0.7 + Math.random() * 1.6,
+        vx: (Math.random() - 0.5) * 0.8,
+        phase: Math.random() * Math.PI * 2,
+        kind: kinds[i % kinds.length]
+      });
+    }
+
+    function drawHeart(x, y, s) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(s * 0.08, s * 0.08);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.bezierCurveTo(-5, -5, -12, 2, 0, 12);
+      ctx.bezierCurveTo(12, 2, 5, -5, 0, 0);
+      ctx.fillStyle = "rgba(255, 143, 163, 0.85)";
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function tick() {
+      ctx.clearRect(0, 0, w, h);
+      for (const p of particles) {
+        p.y += p.vy;
+        p.x += p.vx + Math.sin(p.phase += 0.02) * 0.45;
+        if (p.y > h + 20) { p.y = -15; p.x = Math.random() * w; }
+        if (p.x > w + 20) p.x = -15;
+        if (p.x < -20) p.x = w + 15;
+
+        if (p.kind === "snow") {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * 0.65, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(255, 255, 255, 0.82)";
+          ctx.fill();
+        } else if (p.kind === "petal") {
+          ctx.beginPath();
+          ctx.ellipse(p.x, p.y, p.r, p.r * 0.52, p.phase, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(255, 194, 209, 0.72)";
+          ctx.fill();
+        } else {
+          drawHeart(p.x, p.y, p.r * 2.2);
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+    tick();
+    renderCard();
+  </script>
+</body>
+</html>
