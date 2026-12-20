@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پیرۆزبایی سەری ساڵ — د. محەمەد حاجی ☀️🏛️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      font-family: 'Noto Naskh Arabic', serif;
+      color: #f8fafc;
+      background: linear-gradient(160deg, #7f1d1d 0%, #1e293b 48%, #14532d 100%);
+      overflow-x: hidden;
+    }
+    .flag-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 10px;
+      display: flex;
+      z-index: 10;
+    }
+    .flag-bar span:nth-child(1) { flex: 1; background: #dc2626; }
+    .flag-bar span:nth-child(2) { flex: 1; background: #f8fafc; }
+    .flag-bar span:nth-child(3) { flex: 1; background: #eab308; }
+    .flag-bar span:nth-child(4) { flex: 1; background: #16a34a; }
+
+    .card {
+      width: 100%;
+      max-width: 570px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1.5px solid rgba(250, 204, 21, 0.65);
+      border-radius: 26px;
+      padding: 36px 26px 30px;
+      text-align: center;
+      box-shadow: 0 26px 65px rgba(2, 6, 23, 0.88);
+      animation: cardEnter 0.75s ease-out both;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 6px;
+      background: linear-gradient(90deg, #dc2626 0 33.3%, #ffffff 33.3% 66.6%, #16a34a 66.6% 100%);
+    }
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(18px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .logo-wrap {
+      width: 96px;
+      height: 96px;
+      margin: 6px auto 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(250, 204, 21, 0.22), rgba(15, 23, 42, 0.92));
+      border: 2px solid rgba(250, 204, 21, 0.78);
+      box-shadow: 0 0 30px rgba(250, 204, 21, 0.28);
+      animation: sunPulse 4.2s ease-in-out infinite;
+    }
+    @keyframes sunPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.04) rotate(4deg); }
+    }
+    .badge {
+      display: inline-block;
+      font-size: 13px;
+      color: #fef08a;
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      padding: 5px 18px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      background: rgba(153, 27, 27, 0.42);
+    }
+    .title {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 34px;
+      color: #fef08a;
+      margin-bottom: 6px;
+      line-height: 1.35;
+      text-shadow: 0 2px 14px rgba(250, 204, 21, 0.3);
+    }
+    .subtitle {
+      font-size: 15px;
+      color: #e2e8f0;
+      margin-bottom: 22px;
+    }
+    .btn {
+      border: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      background: linear-gradient(135deg, #b91c1c, #ca8a04, #15803d);
+      color: #ffffff;
+      font-family: 'Noto Naskh Arabic', serif;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 12px 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(254, 240, 138, 0.65);
+      box-shadow: 0 12px 26px rgba(2, 6, 23, 0.55);
+      transition: transform 0.2s ease;
+    }
+    .btn:active {
+      transform: scale(0.97);
+    }
+    .letter {
+      display: none;
+      margin-top: 22px;
+      padding: 24px 20px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.92), rgba(20, 83, 45, 0.28));
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      text-align: right;
+      line-height: 2.15;
+      font-size: 16.5px;
+    }
+    .letter.open {
+      display: block;
+      animation: letterReveal 0.45s ease-out both;
+    }
+    @keyframes letterReveal {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .signature {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(250, 204, 21, 0.35);
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 20px;
+      color: #fef08a;
+      text-align: left;
+    }
+    .sender {
+      margin-top: 4px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #86efac;
+      text-align: left;
+    }
+    .date-line {
+      margin-top: 8px;
+      font-size: 13.5px;
+      color: #fde68a;
+      text-align: left;
+    }
+    .footer-flag {
+      margin-top: 20px;
+      font-size: 12.5px;
+      color: #cbd5e1;
+      letter-spacing: 0.4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="flag-bar" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <main class="card">
+    <div class="logo-wrap" aria-hidden="true">
+      <svg width="68" height="68" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="40" cy="40" r="14" fill="#facc15" stroke="#fef08a" stroke-width="2"/>
+        <g stroke="#facc15" stroke-width="2.5" stroke-linecap="round">
+          <line x1="40" y1="7" x2="40" y2="18"/>
+          <line x1="40" y1="62" x2="40" y2="73"/>
+          <line x1="7" y1="40" x2="18" y2="40"/>
+          <line x1="62" y1="40" x2="73" y2="40"/>
+          <line x1="16.7" y1="16.7" x2="24.5" y2="24.5"/>
+          <line x1="55.5" y1="55.5" x2="63.3" y2="63.3"/>
+          <line x1="63.3" y1="16.7" x2="55.5" y2="24.5"/>
+          <line x1="24.5" y1="55.5" x2="16.7" y2="63.3"/>
+          <line x1="27" y1="10" x2="31.5" y2="20"/>
+          <line x1="48.5" y1="60" x2="53" y2="70"/>
+          <line x1="10" y1="27" x2="20" y2="31.5"/>
+          <line x1="60" y1="48.5" x2="70" y2="53"/>
+          <line x1="53" y1="10" x2="48.5" y2="20"/>
+          <line x1="31.5" y1="60" x2="27" y2="70"/>
+          <line x1="70" y1="27" x2="60" y2="31.5"/>
+          <line x1="20" y1="48.5" x2="10" y2="53"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="badge">☀️ پیرۆزبایی فەرمی ساڵی نوێ 🏛️</div>
+    <h1 class="title">د. محەمەد حاجی</h1>
+    <div class="subtitle">یاریدەدەری سەرۆک وەزیران — خاڵی ئازیز و بەڕێز ⚖️🌿</div>
+
+    <button class="btn" id="openBtn" type="button" onclick="toggleLetter()">کردنەوەی پەیامەکە 🏛️</button>
+
+    <article class="letter" id="letter">
+      <p>
+        خاڵی ئازیز و بەڕێزم، یاریدەدەری سەرۆک وەزیران، د. محەمەد حاجی ☀️🏛️
+        <br /><br />
+        بە بۆنەی هاتنی ساڵی نوێ، گەرمترین و جوانترین پیرۆزبایی خۆم ئاڕاستەی بەڕێزتان دەکەم 🌿✨ لە دڵەوە شانازی بە کار، ماندووبوون و خزمەتە بەردەوامەکانت دەکەم لە کایەی کارگێڕی و حکومیدا؛ ئەو پەرۆشی و لێهاتووییەی کە لە ڕێڕەوی کارکردنتاندا بۆ کوردستان هەیە، جێگەی ڕێز و پێزانینی هەمووانە ⚖️📜
+        <br /><br />
+        هیوادارم ساڵی نوێ پڕ بێت لە تەندروستی، سەرکەوتن و بەردەوامیی زیاتر؛ و لە دڵەوە هیواخوازم لە کابینەی نوێدا لە پلە و پۆستی بەرزتر و کاریگەرتردا بتبینم بۆ خزمەتکردنی زیاتری گەل و نیشتمانەکەمان، کوردستان ☀️🕊️
+      </p>
+      <div class="signature">لەگەڵ ڕێز و خۆشەویستی خوارزات،</div>
+      <div class="sender">سەرۆک سورچی 🌿☀️</div>
+      <div class="date-line">٢١/١٢/٢٠٢٦</div>
+    </article>
+
+    <div class="footer-flag">کوردستان • خزمەت و متمانە • ٢١/١٢/٢٠٢٦</div>
+  </main>
+
+  <script>
+    function toggleLetter() {
+      var btn = document.getElementById("openBtn");
+      var letter = document.getElementById("letter");
+      var isOpen = letter.classList.toggle("open");
+      btn.textContent = isOpen ? "داخستنی پەیامەکە 🏛️" : "کردنەوەی پەیامەکە 🏛️";
+    }
+  </script>
+</body>
+</html>
