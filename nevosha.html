@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پیرۆزبایی سەری ساڵ — نیڤۆش 🩷💜</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      font-family: 'Noto Naskh Arabic', serif;
+      color: #fdf2f8;
+      background: radial-gradient(circle at 50% 14%, #db2777 0%, #6b21a8 56%, #1e0836 100%);
+      overflow-x: hidden;
+    }
+    .card {
+      width: 100%;
+      max-width: 540px;
+      background: rgba(45, 11, 66, 0.92);
+      border: 1px solid rgba(244, 114, 182, 0.48);
+      border-radius: 26px;
+      padding: 34px 24px 28px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(22, 4, 38, 0.84);
+      animation: cardEnter 0.7s ease-out both;
+    }
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(18px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .logo-wrap {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, rgba(244, 114, 182, 0.34), rgba(147, 51, 234, 0.34));
+      border: 1.5px solid rgba(251, 207, 232, 0.68);
+      box-shadow: 0 0 28px rgba(236, 72, 153, 0.35);
+      animation: petalFloat 3.6s ease-in-out infinite;
+    }
+    @keyframes petalFloat {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+    .badge {
+      display: inline-block;
+      font-size: 13px;
+      color: #fce7f3;
+      border: 1px solid rgba(244, 114, 182, 0.52);
+      padding: 5px 16px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      background: rgba(190, 24, 93, 0.34);
+    }
+    .title {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 38px;
+      color: #fbcfe8;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 14px rgba(192, 132, 252, 0.45);
+    }
+    .subtitle {
+      font-size: 15px;
+      color: #e9d5ff;
+      margin-bottom: 22px;
+    }
+    .btn {
+      border: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      background: linear-gradient(135deg, #ec4899, #7e22ce);
+      color: #ffffff;
+      font-family: 'Noto Naskh Arabic', serif;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 12px 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 208, 254, 0.52);
+      box-shadow: 0 10px 24px rgba(126, 34, 206, 0.45);
+      transition: transform 0.2s ease;
+    }
+    .btn:active {
+      transform: scale(0.97);
+    }
+    .letter {
+      display: none;
+      margin-top: 22px;
+      padding: 22px 18px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(157, 23, 77, 0.32), rgba(107, 33, 168, 0.34));
+      border: 1px solid rgba(244, 114, 182, 0.34);
+      text-align: right;
+      line-height: 2.15;
+      font-size: 16.5px;
+    }
+    .letter.open {
+      display: block;
+      animation: letterReveal 0.45s ease-out both;
+    }
+    @keyframes letterReveal {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .signature {
+      margin-top: 16px;
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 21px;
+      color: #f9a8d4;
+      text-align: left;
+    }
+    .sender {
+      margin-top: 4px;
+      font-size: 14.5px;
+      color: #f3e8ff;
+      text-align: left;
+    }
+    .date {
+      margin-top: 18px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #701a75;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="logo-wrap" aria-hidden="true">
+      <svg width="54" height="54" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M36 14C41 21 48 25 48 33C48 39.6 42.6 45 36 45C29.4 45 24 39.6 24 33C24 25 31 21 36 14Z" fill="rgba(244,114,182,0.28)" stroke="#fbcfe8" stroke-width="2.2" stroke-linejoin="round"/>
+        <circle cx="36" cy="34" r="5.5" fill="#d8b4fe"/>
+        <path d="M54 17L55.8 21.2L60 23L55.8 24.8L54 29L52.2 24.8L48 23L52.2 21.2L54 17Z" fill="#f9a8d4"/>
+        <circle cx="19" cy="49" r="3" fill="#c084fc"/>
+      </svg>
+    </div>
+    <div class="badge">🩷 پیرۆزبایی ساڵی نوێ 💜</div>
+    <h1 class="title">نیڤۆش 🌸</h1>
+    <div class="subtitle">هاوڕێیەکی نزیک و پڕ لە جوانی ✨</div>
+    <button class="btn" id="openBtn" type="button" onclick="toggleLetter()">کردنەوەی نامەکە 💜</button>
+    <article class="letter" id="letter">
+      <p>
+        نیڤۆش، ساڵی نوێت پیرۆز بێت! 🩷💜
+        <br /><br />
+        هەندێک هاوڕێیەتی تەنها لە ڕێکەوت و کاتدا کورت نابنەوە؛ بەو میهرەبانییە ناسکە، ئەو پێکەنینە بێ کۆتایانە و ئەو ڕووناکییەی کە لەگەڵ خۆتدا دەیهێنیت، هەموو شوێنێک جوان دەکەن 🌸✨ سوپاس بۆ هەموو دانیشتنە خۆشەکان، گفتوگۆ بێ سنوورەکان و ئەو ئارامییەی کە لە بوونتدا هەیە 🌷💫
+        <br /><br />
+        هیوادارم ئەم ساڵە پڕ بێت لە دەرفەتی نوێ، سەرکەوتنی بەردەوام، تەندروستییەکی باش و هەموو ئەو خەونانەی کە شایستەیانیت، هاوڕێی خۆشەویستم 🩷💜
+      </p>
+      <div class="signature">بەوپەڕی خۆشەویستی و هاوڕێیەتییەوە 🌸</div>
+      <div class="sender">دالیا سورچی 💜</div>
+    </article>
+    <div class="date">٢٠/١٢/٢٠٢٦</div>
+  </main>
+  <script>
+    function toggleLetter() {
+      var btn = document.getElementById("openBtn");
+      var letter = document.getElementById("letter");
+      var isOpen = letter.classList.toggle("open");
+      btn.textContent = isOpen ? "داخستنی نامەکە 💜" : "کردنەوەی نامەکە 💜";
+    }
+  </script>
+</body>
+</html>
