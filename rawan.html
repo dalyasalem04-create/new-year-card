@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پیرۆزبایی سەری ساڵ — ڕەوان 🤝🏆</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      font-family: 'Noto Naskh Arabic', serif;
+      color: #f8fafc;
+      background: radial-gradient(circle at 50% 12%, #1d4ed8 0%, #0f172a 56%, #050a18 100%);
+      overflow-x: hidden;
+    }
+    .card {
+      width: 100%;
+      max-width: 540px;
+      background: rgba(12, 23, 46, 0.94);
+      border: 1.5px solid rgba(245, 158, 11, 0.52);
+      border-radius: 26px;
+      padding: 34px 24px 28px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(2, 6, 23, 0.88);
+      animation: cardIn 0.7s ease-out both;
+    }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .logo-wrap {
+      width: 86px;
+      height: 86px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, rgba(37, 99, 235, 0.34), rgba(245, 158, 11, 0.28));
+      border: 1.5px solid rgba(251, 191, 36, 0.72);
+      box-shadow: 0 0 28px rgba(245, 158, 11, 0.32);
+      animation: broFloat 3.5s ease-in-out infinite;
+    }
+    @keyframes broFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-5px) scale(1.04); }
+    }
+    .badge {
+      display: inline-block;
+      font-size: 13px;
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      padding: 5px 16px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      background: rgba(30, 58, 138, 0.45);
+    }
+    .title {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 38px;
+      color: #fbbf24;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 14px rgba(245, 158, 11, 0.42);
+    }
+    .subtitle {
+      font-size: 15px;
+      color: #93c5fd;
+      margin-bottom: 22px;
+    }
+    .btn {
+      border: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      background: linear-gradient(135deg, #1d4ed8, #d97706);
+      color: #ffffff;
+      font-family: 'Noto Naskh Arabic', serif;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 12px 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(253, 224, 71, 0.58);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.6);
+      transition: transform 0.2s ease;
+    }
+    .btn:active {
+      transform: scale(0.97);
+    }
+    .letter {
+      display: none;
+      margin-top: 22px;
+      padding: 22px 18px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(30, 58, 138, 0.36), rgba(180, 83, 9, 0.22));
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      text-align: right;
+      line-height: 2.15;
+      font-size: 16.5px;
+    }
+    .letter.open {
+      display: block;
+      animation: letterReveal 0.45s ease-out both;
+    }
+    @keyframes letterReveal {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .signature {
+      margin-top: 16px;
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 21px;
+      color: #fbbf24;
+      text-align: left;
+    }
+    .sender {
+      margin-top: 4px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #93c5fd;
+      text-align: left;
+    }
+    .date {
+      margin-top: 18px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e3a8a;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="logo-wrap" aria-hidden="true">
+      <svg width="56" height="56" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M36 10L56 18V34C56 47.5 47.4 57.6 36 62C24.6 57.6 16 47.5 16 34V18L36 10Z" fill="rgba(37,99,235,0.24)" stroke="#fbbf24" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M23 36L31 30L37 35L45 29L49 33L39 43L32 42L23 36Z" stroke="#93c5fd" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M27 42L32 46M32 40L36 44" stroke="#fde047" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="badge">🏆 پیرۆزبایی ساڵی نوێ 🤝</div>
+    <h1 class="title">ڕەوان 🦁</h1>
+    <div class="subtitle">هاوڕێیەتی، وەفا و برایەتی بەردەوام ⚡</div>
+    <button class="btn" id="openBtn" type="button" onclick="toggleLetter()">کردنەوەی نامەکە 🏆</button>
+    <article class="letter" id="letter">
+      <p>
+        ڕەوان، ساڵی نوێت پیرۆز بێت! 🤝🏆
+        <br /><br />
+        هەندێک هاوڕێیەتی و برایەتی تەنها لە قسەدا نین؛ لە پیاوەتی، وەفا، پشتگیری و ئەو دڵسۆزییەدا دەردەکەون کە هەمیشە لە هەڵوێستەکانتدا دەبینرێت 🦁⚡ سوپاس بۆ هەموو کاتە خۆشەکان، پێکەنینەکان و ئەو متمانە پتەوەی کە لە نێوانماندا هەیە 🛡️✨
+        <br /><br />
+        هیوادارم ئەم ساڵە پڕ بێت لە سەرکەوتنی گەورە، تەندروستییەکی باش، ڕزق و بەرەکەت و گەیشتن بە هەموو ئامانجەکانت، هاوڕێ و برای ئازیزم 🏆🤝
+      </p>
+      <div class="signature">لەگەڵ ڕێز و برایەتیم ⚡</div>
+      <div class="sender">سەرۆک سورچی 🦁</div>
+    </article>
+    <div class="date">٢٠/١٢/٢٠٢٦</div>
+  </main>
+  <script>
+    function toggleLetter() {
+      var btn = document.getElementById("openBtn");
+      var letter = document.getElementById("letter");
+      var isOpen = letter.classList.toggle("open");
+      btn.textContent = isOpen ? "داخستنی نامەکە 🏆" : "کردنەوەی نامەکە 🏆";
+    }
+  </script>
+</body>
+</html>
